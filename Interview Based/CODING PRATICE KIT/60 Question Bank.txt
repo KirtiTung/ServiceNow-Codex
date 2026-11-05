@@ -1,0 +1,138 @@
+Starter Question:
+
+1. Write server script to make you attachment mandatory.
+2. question ->write to print incident number which is assigned to ServiceDesk group.
+3. write a script where you will raise an incident automatically if the user manager is not there.
+
+Part 1. Server-side scripting – GlideRecord & GlideSystem
+Questions 1–20 · GlideRecord, GlideAggregate, Business Rules, database operations
+
+1. Write a server-side script to print all incident numbers where the priority is Critical (Priority = 1).
+
+2. Write a script to retrieve all incidents assigned to the ServiceDesk assignment group and print their incident numbers.
+
+3. Write a script to count how many active incidents are assigned to a particular assignment group using GlideAggregate.
+
+4. Write a script to retrieve all incidents created in the last 7 days.
+
+5. Write a server-side solution to make attachments mandatory before an incident can be submitted.
+
+6. Write a script to print the incident numbers of all incidents assigned to the ServiceDesk group.
+
+7. Write a script that automatically raises an incident if the logged-in user's manager is not configured.
+
+8. Write a script to find all users who do not belong to any group.
+
+9. Write a script to find all active users who have not logged in for the last 90 days.
+
+10. Write a script to retrieve all incidents where the caller belongs to a particular department.
+
+11. Write a script to update the priority of all incidents belonging to a particular assignment group.
+
+12. Write a script to delete duplicate records from a custom table based on a unique email field.
+
+13. Write a script to retrieve all incidents that have the same caller ID.
+
+14. Write a script to find the assignment group with the highest number of active incidents.
+
+15. Write a script to retrieve all open incidents whose SLA has breached.
+
+16. Write a script to find all users whose email address is empty.
+
+17. Write a script to retrieve all child incidents associated with a particular parent incident.
+
+18. Write a script to copy the parent incident's short description to all its child incidents whenever the parent short description changes.
+
+19. Write a script to prevent an incident from being closed if its resolution notes are empty.
+
+20. Write a script to automatically assign an incident to the caller's manager's assignment group whenever the incident is created.
+Part 2. Business Rules – Real-time scenarios
+Questions 21–30 · Before, After, Async, Display Business Rules
+
+21. Create a Before Insert Business Rule that automatically populates the caller's department on an incident.
+
+22. Create a Business Rule that prevents users from changing the caller field after an incident reaches Resolved state.
+
+23. Create an After Update Business Rule that creates a child incident whenever the parent incident's priority changes to Critical.
+
+24. Write a Business Rule to automatically close all child incidents when the parent incident is closed.
+
+25. Create an Async Business Rule that sends an event when an incident is assigned to a new assignment group.
+
+26. Write a Display Business Rule to fetch the logged-in user's department and make it available on the client side.
+
+27. Write a Business Rule that prevents duplicate active incidents with the same caller and short description.
+
+28. Create a Business Rule that automatically updates the parent incident's work notes whenever a child incident's work notes change.
+
+29. Write a Before Update Business Rule that calculates the duration between the incident's opened_at and resolved_at fields.
+
+30. Write a Business Rule that automatically creates a change request when an incident is marked as a major incident.
+Part 3. Client-side scripting – Client Scripts
+Questions 31–45 · onLoad, onChange, onSubmit, onCellEdit, g_form
+
+31. Write an onLoad Client Script to make the short description field mandatory.
+
+32. Write an onChange Client Script on the caller field to automatically populate the caller's email address.
+
+33. Write an onChange Client Script on the category field to dynamically populate the subcategory field.
+
+34. Write a Client Script to make the assignment group mandatory whenever the priority is Critical.
+
+35. Write an onSubmit Client Script to prevent submission if the short description contains fewer than 10 characters.
+
+36. Write an onChange Client Script to clear the assigned_to field whenever the assignment group changes.
+
+37. Write an onLoad Client Script to make all fields read-only when the incident is in Closed state.
+
+38. Write a Client Script to display an error message if the caller's email address is missing.
+
+39. Write an onChange Client Script to populate the caller's manager when the caller changes.
+
+40. Write a Client Script to hide the resolution information section until the incident reaches Resolved state.
+
+41. Write an onSubmit Client Script to prevent users from submitting an incident without an attachment.
+
+42. Write an onChange Client Script to display a confirmation message when the user changes the priority to Critical.
+
+43. Write an onLoad Client Script to display a welcome message containing the logged-in user's name.
+
+44. Write an onCellEdit Client Script to prevent users from changing the priority of a closed incident from a list view.
+
+45. Write a Client Script that checks whether the caller is active and prevents form submission if the caller is inactive.
+Part 4. GlideAjax & Script Includes
+Questions 46–52 · Client-server communication, asynchronous calls, reusable server logic
+
+46. Create a Client Callable Script Include that accepts a user sys_id and returns the user's email address. Call it using GlideAjax.
+
+47. Write a GlideAjax implementation to populate the caller's manager automatically when the caller changes.
+
+48. Create a Script Include that accepts an incident number and returns its assignment group and priority.
+
+49. Write a GlideAjax implementation to validate whether the selected caller belongs to the selected assignment group.
+
+50. Create a Script Include that calculates the total number of active incidents assigned to a particular user and return the result using GlideAjax.
+
+51. Write a GlideAjax implementation that checks whether the selected Configuration Item is currently operational.
+
+52. Create a reusable Script Include that accepts a user's sys_id and returns their department, manager, email, and location in JSON format.
+Part 5. Integration & Advanced scripting
+Questions 53–57 · RESTMessageV2, Scripted REST APIs, JSON, integrations
+
+53. Write a server-side script using RESTMessageV2 to send incident details to an external REST API using POST.
+
+54. Create a Scripted REST API that accepts caller, short description, and priority, and automatically creates an incident.
+
+55. Write a script to consume an external REST API response, parse the JSON, and update the corresponding incident record.
+
+56. Write a script to handle REST API errors using HTTP status codes, try-catch, and appropriate error logging.
+
+57. Create a Scripted REST API that retrieves all active incidents belonging to a particular caller and returns the results in JSON format.
+Part 6. Debugging & advanced coding scenarios
+Questions 58–60 · Common interview traps
+
+58. You have written a Business Rule that updates the same incident record, but it keeps executing repeatedly. Identify the issue and provide a solution.
+
+59. A Client Script is using getReference() to retrieve caller details, but the form is becoming slow. Rewrite the implementation using asynchronous GlideAjax.
+
+60. You have written a Before Update Business Rule to update a field using GlideRecord on the same record. The update is causing unexpected behaviour. Explain the issue and rewrite it correctly.

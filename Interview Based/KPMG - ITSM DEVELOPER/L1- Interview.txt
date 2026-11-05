@@ -1,0 +1,9 @@
+L1-> Interview: 
+
+1st question -> SLA  [when assignment group changing the SLA is starting again, what should we do? what is retroactive? How would you send mail, or trigger event when it reaches 80% SLA, how you get that 80%]
+2nd question -> ServicePortal -> [how to use inbuilt widgets, how to fetch data in HTML from server side]
+3rd question -> Flow Designer -> [how would you asyncronosly send notification , update all the parent incident(worknote) , and attach the attachment to parent incident], 
+tell me how would you configure.
+4th question -> what Authentication you used.  How to configure O_Auth 2.0. You are getting your Payload in string format in JSON how would you configure this payload so that it sits in your target table.
+5th question ->Write server script to make you attachment mandatory.
+6th question ->write to print incident number which is assigned to ServiceDesk group.

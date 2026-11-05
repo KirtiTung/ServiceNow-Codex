@@ -1,0 +1,20 @@
+ATTACHMENT MANDATORY (SERVERSCRIPT):
+
+------------------------------------
+
+Business Rule (Before Business Rule)
+
+
+
+
+    var gr = new GlideRecord('sys_attachment');
+    gr.addQuery('table_sys_id', current.sys_id);
+    gr.addQuery('table_name',current.getTableName());
+    gr.limit(1);
+	gr.query();
+
+    if (!gr.next()) {
+		gs.addErrorMessage('Attachment mandatory');
+        current.setAbortAction(true);
+		
+    }

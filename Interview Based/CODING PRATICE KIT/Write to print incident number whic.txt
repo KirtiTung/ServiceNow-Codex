@@ -1,0 +1,31 @@
+Write to print incident number which is assigned to ServiceDesk group.
+
+
+Backgroud Script
+
+
+Approach 1:(Recommended)
+var gr = new GlideRecord('incident');
+gr.addQuery('assignment_group.name', 'Service Desk');
+gr.query();
+
+while (gr.next()) {
+    gs.print(gr.getValue('number'));
+}
+
+
+
+Approach 2:
+var group = new GlideRecord('sys_user_group');
+group.addQuery('name', 'Service Desk');
+group.query();
+
+if (group.next()) {
+    var inc = new GlideRecord('incident');
+    inc.addQuery('assignment_group', group.getUniqueValue());
+    inc.query();
+
+    while (inc.next()) {
+        gs.print(inc.getValue('number'));
+    }
+}
