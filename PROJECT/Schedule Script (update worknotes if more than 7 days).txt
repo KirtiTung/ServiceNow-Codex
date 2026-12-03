@@ -1,0 +1,85 @@
+GlideRecord & GlideAggregate (Server-Side Optimization)
+
+The Requirement:
+Your manager wants a scheduled script that checks all active Incidents created more than 7 days ago where priority is 1 (Critical) or 2 (High), and the assignment_group is empty.
+
+-->For every matching Incident, update its work_notes to "Escalated: Unassigned high-priority ticket older than 7 days" and set urgency to 1 without triggering Business Rules or updating sys_updated_on.
+
+-->Also log the total count of those matching records using the most performance-efficient API.
+
+
+
+//
+var gdt = new GlideDateTime();
+gdt.addDays(-7);
+
+var gr = new GlideRecord('incident');
+gr.addActiveQuery();
+var qc = gr.addQuery('priority', '1');
+qc.addOrCondition('priority', '2');
+gr.addQuery('assignment_group', ''); // -->gr.addNullQuery('assignment_group')
+gr.addQuery('opened_at', '<', gdt);
+
+
+//gs.info(gr.number + " " + gr.priority);
+gr.work_notes = 'Escalated: Unassigned high-priority ticket other than 7 days';
+gr.updateMultiple();
+
+
+3 Issues in this script
+
+1. updateMultiple() does not work on Journal fields (work_notes / comments)
+	• updateMultiple() runs a single bulk SQL UPDATE directly on the database table. Because work_notes are stored in a separate table (sys_journal_field) rather than a standard column on incident, updateMultiple() will either ignore the work_notes update or fail to log the activity stream entry.
+	• Fix: Use a while (gr.next()) loop with gr.update() whenever you are updating work_notes or comments.
+2. Do not call gr.query() before gr.updateMultiple()
+	• If you ever do use updateMultiple() on standard fields (like changing priority or state), calling gr.query() first executes an unnecessary database SELECT before the UPDATE. updateMultiple() runs its own query internally.
+3. Use setValue() instead of direct property assignment
+	• Instead of gr.work_notes = '...',  (or gr.work_notes.setJournalEntry(...) in scoped apps) for cleaner, safer execution.
+
+SOLUTION::
+
+var gdt = new GlideDateTime();
+gdt.addDays(-7);
+
+var gr = new GlideRecord('incident');
+gr.addActiveQuery();
+var qc = gr.addQuery('priority', '1');  //-->gr.addQuery('priority','IN','1,2') //-- gr.addQuery('priority', 'IN', ['1', '2']);
+qc.addOrCondition('priority', '2');
+gr.addQuery('assignment_group', ''); // -->gr.addNullQuery('assignment_group')
+gr.addQuery('opened_at', '<', gdt);
+gr.query();
+
+while(gr.next()){
+	gr.work_notes.setJournalEntry('Escalated: Unassigned high-priority ticket older than 7 days');
+	gr.update();
+}
+
+
+-------------
+
+2.
+
+var gdt=new GlideDateTime();
+gdt.addDaysUTC(-7);
+
+var gra=new GlideRecordAggregate('incident');
+gra.addAggregate('COUNT');
+gra.addActiveQuery();
+gra.addQuery('priority','IN',['1','2']);
+gra.addNullQuery('assignment_group');
+gra.addQuery('opened_at','<',gdt);
+gra.query();
+
+while(gra.next()){
+	gs.info(gra.getAggregate('COUNT'));
+}
+
+
+
+
+
+
+
+
+
+
