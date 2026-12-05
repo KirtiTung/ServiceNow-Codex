@@ -1,0 +1,21 @@
+In ServiceNow, senior developers should avoid synchronous server roundtrips, direct DOM manipulation, and relying on client scripts for security or declarative UI state. Because client-side code runs in the user's browser, poor patterns directly degrade form load times, break across UI upgrades, and leave data unprotected.
+
+1. Performance & Server-Call Anti-Patterns
+
+• Using client-side GlideRecord or g_form.getReference() without a callback. Both execute synchronous calls that freeze the browser UI and pull entire database rows over the network just to read a single field. Use asynchronous GlideAjax or g_scratchpad instead.
+• Using synchronous getXMLWait() in GlideAjax. Blocking the main browser thread degrades perceived performance and fails in Service Portal and Configurable Workspaces. Always use asynchronous getXMLAnswer() with a callback.
+• Making server calls before client-side guard clauses. In onChange scripts, failing to check if (isLoading || newValue === '') return; or newValue === oldValue triggers unnecessary server roundtrips on every form load or field clear.
+• Multiple GlideAjax calls on form load. If you need several pieces of server data when a form opens, bundle them into a single g_scratchpad object via a Display Business Rule rather than firing multiple onLoad AJAX requests.
+• Setting reference fields without a display value. Calling g_form.setValue('field', sysId) without the third displayValue parameter forces ServiceNow to make an extra synchronous server call to resolve the display name.
+
+2. Architecture & Maintainability Anti-Patterns
+
+• Scripting declarative UI behavior. Writing Client Scripts to toggle mandatory, read-only, or visible states duplicates what UI Policies handle natively with better performance and cleaner conflict management.
+• Direct DOM manipulation. Using document.getElementById(), gel(), or jQuery ($j) to hide elements or restyle forms breaks during platform upgrades and fails completely in Next Experience Workspaces and Service Portal. Stick strictly to g_form APIs.
+• Global Client Scripts. Setting a client script's table to Global forces it to download and evaluate on every form across the entire instance. Always target the most specific table or use an on-demand UI Script.
+• Polluting the global namespace. Writing loose code outside of a function or failing to wrap helper logic in an IIFE/scoped object risks variable collisions across scripts.
+
+3. Security & Data Integrity Anti-Patterns
+
+• Enforcing data integrity or security purely on the client. Client scripts only run on forms—users can bypass them via list edits, REST APIs, import sets, or browser dev tools. Always back up critical client validations with Data Policies, ACLs, or Before Business Rules.
+• Trusting client-supplied inputs in Script Includes. When building ClientCallable Script Includes for GlideAjax, failing to enforce ACLs (GlideRecordSecure) or validate inputs server-side exposes data to unauthorized browser requests.
